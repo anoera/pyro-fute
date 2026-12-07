@@ -1,4 +1,4 @@
-# PyroFute
+# PyroFute (Star Citizen 4.10.3✅)
 A command-line interface (CLI) tool that calculates the shortest route between primary locations in the **Pyro** system of *Star Citizen*.
 
 > **Reference:** This project uses **[Star-Citizen-Pyro-Router](https://github.com/TechnoTroglodtye/Star-Citizen-Pyro-Router)** by **TechnoTroglodtye** as its basis. `PyroFute` is a simplified version of that project. It keeps only the essential features for quick route calculations during gameplay.
