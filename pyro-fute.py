@@ -172,11 +172,11 @@ def main():
         route, total_m = find_shortest_path(start_loc, end_loc, waypoints, pyro_locations_dict)
         
         print("\n" + "=" * 64)
-        print(f"{language_dict["MULTI_STEPS"]:<8} | {language_dict["DESTINATION"]:<32} | {language_dict["DISTANCE"]}")
+        print(f"{language_dict["MULTI_STEPS"]:<9} | {language_dict["DESTINATION"]:<32} | {language_dict["DISTANCE"]}")
         print("-" * 60)
         for i, loc in enumerate(route):
             if i == 0:
-                print(f"{language_dict["START"]:<8} | {loc:<32} |")
+                print(f"{language_dict["START"]:<9} | {loc:<32} |")
             else:
                 leg = calculate_distance(pyro_locations_dict[route[i - 1]], pyro_locations_dict[loc]) / 1e9
                 lbl = language_dict["END"] if i == len(route) - 1 else f"#{i}"
