@@ -4,22 +4,40 @@ import traceback
 import ctypes
 import os
 
+# language_dict = {
+#     "ICON_MEANING": "◐ -> Surface | ◆ -> Station spatiale | ◩ -> Loading dock",
+#     "START": "DÉPART",
+#     "END": "ARRIVÉE",
+#     "AMBIGUOUS": "[ERREUR] Saisie ambiguë",
+#     "NOT_FOUND": "[ERREUR] Lieu introuvable",
+#     "SELECTION": "Sélection",
+#     "STEP": "Lieu",
+#     "MULTI_STEPS": "ÉTAPES",
+#     "DESTINATION": "DESTINATION",
+#     "DISTANCE": "DISTANCE",
+#     "TOTAL": "TOTAL",
+#     "HINT": "LIEUX DE PASSAGE (Entrée vide pour valider)",
+#     "TRY_AGAIN": "Recommencer ?",
+#     "CRASH": "[CRASH] Une erreur critique est survenue :",
+#     "EXIT": "Appuyez sur Entrée pour fermer le programme...",
+# }
+
 language_dict = {
-    "ICON_MEANING": "◐ -> Surface | ◆ -> Station spatiale | ◩ -> Loading dock",
-    "START": "DÉPART",
-    "END": "ARRIVÉE",
-    "AMBIGUOUS": "[ERREUR] Saisie ambiguë",
-    "NOT_FOUND": "[ERREUR] Lieu introuvable",
-    "SELECTION": "Sélection",
-    "STEP": "Lieu",
-    "MULTI_STEPS": "ÉTAPES",
+    "ICON_MEANING": "◐ -> Surface | ◆ -> Space station | ◩ -> Loading dock",
+    "START": "DEPARTURE",
+    "END": "ARRIVAL",
+    "AMBIGUOUS": "[ERROR] Ambiguous input",
+    "NOT_FOUND": "[ERROR] Location not found",
+    "SELECTION": "Selection",
+    "STEP": "Location",
+    "MULTI_STEPS": "WAYPOINTS",
     "DESTINATION": "DESTINATION",
     "DISTANCE": "DISTANCE",
     "TOTAL": "TOTAL",
-    "HINT": "LIEUX DE PASSAGE (Entrée vide pour valider)",
-    "TRY_AGAIN": "Recommencer ?",
-    "CRASH": "[CRASH] Une erreur critique est survenue :",
-    "EXIT": "Appuyez sur Entrée pour fermer le programme...",
+    "HINT": "WAYPOINTS (Blank submit to confirm)",
+    "TRY_AGAIN": "Try again?",
+    "CRASH": "[CRASH] A critical error occurred:",
+    "EXIT": "Press Enter to exit the program...",
 }
 
 pyro_locations_dict = {
@@ -162,7 +180,7 @@ def main():
             else:
                 leg = calculate_distance(pyro_locations_dict[route[i - 1]], pyro_locations_dict[loc]) / 1e9
                 lbl = language_dict["END"] if i == len(route) - 1 else f"#{i}"
-                print(f"{lbl:<8} | {loc:<32} | {leg:>8.2f} Gm")
+                print(f"{lbl:<9} | {loc:<32} | {leg:>8.2f} Gm")
         print("-" * 60)
         print(language_dict["TOTAL"] + f" : {total_m / 1e9:,.2f} Gm\n")
         
