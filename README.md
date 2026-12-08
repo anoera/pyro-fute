@@ -16,6 +16,9 @@ The Pyro system covers a large area, and Quantum fuel is limited. When you have 
 *   **Gigameter (Gm) output:** Shows the distance for each jump and the total route distance.
 *   **No external dependencies:** Uses only the standard Python library.
 
+### Performance Note ⚠️
+* **Warning:** This script checks all possible route combinations (`O(n!)` factorial complexity). Calculations are instantaneous up to **8 or 9 waypoints**, but take much longer with 10 or more.
+* **Recommendation:** Limit your selection to **9 waypoints maximum** per calculation, or divide long routes into two separate segments.
 ---
 
 ## Prerequisites and Installation
@@ -58,7 +61,7 @@ Location :
 6.  At the **WAYPOINTS** prompt, type your intermediate locations one at a time, or separate them with commas (for example: `orbit, ruin, gas`).
 7.  Press **Enter** on an empty line to start the calculation.
 
-> **Performance Note:** This script checks all possible route combinations (`O(n!)` factorial complexity). Calculations are instantaneous up to **8 or 9 waypoints**, but take much longer with 10 or more. **Recommendation:** Limit your selection to **9 waypoints maximum** per calculation, or divide long routes into two separate segments.
+> **⚠️Performance Note:** This script checks all possible route combinations (`O(n!)` factorial complexity). Calculations are instantaneous up to **8 or 9 waypoints**, but take much longer with 10 or more. **Recommendation:** Limit your selection to **9 waypoints maximum** per calculation, or divide long routes into two separate segments.
 
 ### Output Example
 ```text
